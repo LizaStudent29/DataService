@@ -13,6 +13,7 @@ import ru.ilinykh.data_service.data.StudentRepository;
 
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
+import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
@@ -29,6 +30,27 @@ public class StudentController implements StudentDataApi {
         student.setPassport(request.getPassport());
         student = studentRepository.save(student);
 
+        StudentDataResponse response = new StudentDataResponse();
+        response.setId(student.getId());
+        response.setFullName(student.getName());
+        response.setPassport(student.getPassport());
+
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<StudentDataResponse> getStudentDataByIdFromData(Long id) {
+        // Ищем студента по ID
+        Optional<Student> studentOptional = studentRepository.findById(id);
+
+        if (studentOptional.isEmpty()) {
+            // Если не нашли — возвращаем 404
+            return ResponseEntity.notFound().build();
+        }
+
+        Student student = studentOptional.get();
+
+        // Формируем ответ
         StudentDataResponse response = new StudentDataResponse();
         response.setId(student.getId());
         response.setFullName(student.getName());
