@@ -4,7 +4,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet runAlways="true" author="ilinykh" id="script_initial" dbms="postgresql">
+    <changeSet author="ilinykh" id="script_initial" dbms="postgresql">
         <sqlFile dbms="postgresql"
                  path="scripts/script_initial.sql"
                  encoding="UTF-8"
